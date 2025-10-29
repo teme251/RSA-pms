@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSA-PMS — Performance Metrics Score (Results)</title>
+  <meta name="description" content="RSA-PMS results: Read-only, latest performance metrics per associate (1–10 categories, weighted 0–100).">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="dot"></div>
+      <h1>RSA‑PMS <span class="sub">Performance Metrics Score — Results</span></h1>
+    </div>
+    <p class="hint">Paste your Google Apps Script <strong>Web App URL</strong> below and save. This site is read-only.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="row" style="justify-content:space-between;align-items:center;gap:10px">
+        <div class="row" style="gap:8px;flex:1">
+          <input id="apiUrl" type="text" placeholder="Paste your Apps Script Web App URL (GET)" style="flex:1;min-width:260px">
+          <button class="primary" id="saveBtn">Save URL</button>
+        </div>
+        <input id="search" type="search" placeholder="Search by name…" style="min-width:220px">
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi"><div class="label">Associates</div><div class="value" id="kpiA">—</div></div>
+      <div class="kpi"><div class="label">Average Score</div><div class="value" id="kpiAvg">—</div></div>
+      <div class="kpi"><div class="label">Excellent</div><div class="value" id="kpiExc">—</div></div>
+      <div class="kpi"><div class="label">Needs Coaching</div><div class="value" id="kpiNeed">—</div></div>
+    </section>
+
+    <section class="card">
+      <table class="table" id="tbl">
+        <thead><tr>
+          <th data-sort="name">Associate</th>
+          <th data-sort="shift">Shift</th>
+          <th data-sort="overall">Overall</th>
+          <th data-sort="status">Status</th>
+          <th data-sort="last">Last Rated</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p id="empty" class="muted">No data yet. Submit a rating from the Ops Portal or check your URL.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>RSA‑PMS Results • Read‑only • Latest entry per associate • Status bands: <strong>≥85</strong> Excellent, <strong>70–84.9</strong> On Track, <strong>&lt;70</strong> Needs Coaching.</span>
+  </footer>
+
+  <script src="results.js"></script>
+</body>
+</html>
